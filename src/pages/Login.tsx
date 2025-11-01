@@ -95,19 +95,19 @@ const Login = () => {
       }
       
       const loginData = result.data.login;
-      
+
       if (loginData.success && loginData.token && loginData.pasajero) {
         // Almacena el token para futuras peticiones autenticadas
         localStorage.setItem('authToken', loginData.token);
-        localStorage.setItem('pasajeroId',loginData.pasajero.id)
-        localStorage.setItem('pasajeroNombre',loginData.pasajero.nombre)
-        localStorage.setItem('pasajeroApellido',loginData.pasajero.apellido)
-        
+        localStorage.setItem('pasajeroId', loginData.pasajero.id);
+        localStorage.setItem('pasajeroNombre', loginData.pasajero.nombre);
+        localStorage.setItem('pasajeroApellido', loginData.pasajero.apellido);
+
         toast({
           title: "¡Inicio de sesión exitoso! 🚀",
           description: loginData.message || "Bienvenido a FleetGuard360.",
         });
-        
+
         navigate("/search");
       } else {
         // Manejo de error de validación del backend (ej: credenciales incorrectas)
@@ -117,7 +117,8 @@ const Login = () => {
           variant: "destructive",
         });
       }
-      
+
+
     } catch (error) {
       console.error("Error al conectar con la API:", error);
       toast({
